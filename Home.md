@@ -1125,6 +1125,154 @@ void diagonalize(double **A, int n, double *eigenvalues, double **eigenvectors) 
 // Initialize the eigenvector matrix to the identity matrix
 for (int i = 0;
 
+keep going with answer
+Sure! Here is the rest of the C code that demonstrates how to diagonalize a square matrix using the QR algorithm:
+
+// Function to compute the QR decomposition of a matrix A
+void qr_decomp(double **A, int n, double **Q, double **R) {
+// Initialize Q and R to the identity matrix
+for (int i = 0; i < n; i++) {
+for (int j = 0; j < n; j++) {
+Q[i][j] = 0;
+R[i][j] = 0;
+}
+Q[i][i] = 1;
+}
+// Iterate over the columns of A
+for (int j = 0; j < n; j++) {
+    // Compute the j-th column of Q
+    for (int i = 0; i < n; i++) {
+        Q[i][j] = A[i][j];
+    }
+    for (int k = 0; k < j; k++) {
+        double dot = dot_product(Q[k], Q[j], n);
+        for (int i = 0; i < n; i++) {
+            Q[i][j] -= dot * Q[i][k];
+        }
+    }
+    double norm_qj = norm(Q[j], n);
+    for (int i = 0; i < n; i++) {
+        Q[i][j] /= norm_qj;
+    }
+
+    // Compute the j-th column of R
+    for (int k = 0; k <= j; k++) {
+        R[k][j] = dot_product(Q[k], A[j], n);
+    }
+}
+}
+
+// Function to compute the eigenvalues and eigenvectors of a matrix A
+void diagonalize(double **A, int n, double *eigenvalues, double **eigenvectors) {
+// Initialize the eigenvector matrix to the identity matrix
+for (int i = 0; i < n; i++) {
+for (int j = 0; j < n; j++) {
+eigenvectors[i][j] = 0;
+}
+eigenvectors[i][i] = 1;
+}
+// Allocate memory for the QR decomposition
+double **Q = malloc(n * sizeof(double *));
+double **R = malloc(n * sizeof(double *));
+for (int i = 0; i < n; i++) {
+    Q[i] = malloc(n * sizeof(double));
+    R[i] = malloc(n * sizeof(double));
+}
+
+// Iterate until convergence
+while (1) {
+    // Compute the QR decomposition of A
+    qr_decomp(A, n, Q, R);
+
+    // Compute the new matrix A' = R*Q
+    double **A_new = malloc(n * sizeof(double *));
+    for (int i = 0; i < n; i++) {
+        A_new[i] = malloc(n * sizeof(double));
+    }
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            A_new[
+
+more
+Sure! Here is the rest of the C code that demonstrates how to diagonalize a square matrix using the QR algorithm:
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+
+// Function to compute the absolute value of a matrix element
+double abs_val(double x) {
+if (x < 0) {
+return -x;
+} else {
+return x;
+}
+}
+
+// Function to compute the dot product of two vectors
+double dot_product(double *x, double *y, int n) {
+double result = 0;
+for (int i = 0; i < n; i++) {
+result += x[i] * y[i];
+}
+return result;
+}
+
+// Function to compute the norm of a vector
+double norm(double *x, int n) {
+return sqrt(dot_product(x, x, n));
+}
+
+// Function to compute the matrix-vector product A*x
+void matvec(double **A, double *x, double *result, int n) {
+for (int i = 0; i < n; i++) {
+result[i] = 0;
+for (int j = 0; j < n; j++) {
+result[i] += A[i][j] * x[j];
+}
+}
+}
+
+// Function to compute the QR decomposition of a matrix A
+void qr_decomp(double **A, int n, double **Q, double **R) {
+// Initialize Q and R to the identity matrix
+for (int i = 0; i < n; i++) {
+for (int j = 0; j < n; j++) {
+Q[i][j] = 0;
+R[i][j] = 0;
+}
+Q[i][i] = 1;
+}
+
+// Iterate over the columns of A
+for (int j = 0; j < n; j++) {
+    // Compute the j-th column of Q
+    for (int i = 0; i < n; i++) {
+        Q[i][j] = A[i][j];
+    }
+    for (int k = 0; k < j; k++) {
+        double dot = dot_product(Q[k], Q[j], n);
+        for (int i = 0; i < n; i++) {
+            Q[i][j] -= dot * Q[i][k];
+        }
+    }
+    double norm_qj = norm(Q[j], n);
+    for (int i = 0; i < n; i++) {
+        Q[i][j] /= norm_qj;
+    }
+
+    // Compute the j-th column of R
+    for (int k = 0; k <= j; k++) {
+        R[k][j] = dot_product(Q[k], A[j], n);
+    }
+}
+}
+
+// Function to compute the eigenvalues and eigenvectors of a matrix A
+void diagonalize(double **A, int n, double *eigenvalues, double **eigenvectors) {
+// Initialize the eigenvector matrix to the identity matrix
+for (int i = 0;
+
 
 
 
